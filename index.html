@@ -192,7 +192,7 @@
     width: 100%;
     background: var(--card-bg);
     border-radius: 34px;
-    padding: 36px 50px;
+    padding: 36px 44px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -225,7 +225,7 @@
     font-size: 38px;
     font-weight: 700;
     color: #344054;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     text-align: center;
   }
 
@@ -233,12 +233,12 @@
     display: flex;
     justify-content: center;
     align-items: baseline;
-    gap: 14px;
+    gap: 10px;
     white-space: nowrap;
   }
 
   .stat-number {
-    font-size: 86px;
+    font-size: 82px;
     font-weight: 900;
     color: #101828;
     line-height: 1.1;
@@ -246,16 +246,29 @@
   }
 
   .stat-unit {
-    font-size: 46px;
+    font-size: 42px;
     font-weight: 700;
     color: #101828;
   }
 
-  .stat-sub {
-    font-size: 36px;
+  .stat-slash {
+    font-size: 56px;
+    font-weight: 700;
+    color: #98a2b3;
+    margin: 0 6px;
+  }
+
+  .stat-goal-inline {
+    font-size: 40px;
     font-weight: 700;
     color: var(--primary-blue);
-    margin-top: 6px;
+  }
+
+  .stat-sub {
+    font-size: 34px;
+    font-weight: 700;
+    color: #475467;
+    margin-top: 8px;
   }
 
   .page2-header {
@@ -544,8 +557,8 @@
 </head>
 <body>
 
-  <!--<button id="settings-toggle" onclick="openSettings()">⚙️ 설정 / 입력</button>
--->
+  <button id="settings-toggle" onclick="openSettings()">⚙️ 설정 / 입력</button>
+
   <div id="tv-wrapper">
     <div class="bg-decor" id="default-bg-decor" style="display: none;">
       <svg class="namsan-bg" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -569,8 +582,8 @@
 
       <div class="motto-area">
         <div class="motto-main">
-          "용기를 내어라.<br>
-          내가 <span class="red">세상</span>을 이겼다."
+          용기를 내어라.<br>
+          내가 <span class="red">세상</span>을 이겼다.
         </div>
         <div class="motto-verse">(요한 16.33)</div>
       </div>
@@ -594,6 +607,8 @@
             <div class="stat-value-row">
               <span class="stat-number" id="disp-homestay-people">2,480</span>
               <span class="stat-unit">명</span>
+              <span class="stat-slash">/</span>
+              <span class="stat-goal-inline" id="disp-homestay-goal">목표 2,000명</span>
             </div>
             <div class="stat-sub">(<span id="disp-homestay-households">1,240</span> 가구)</div>
           </div>
@@ -615,6 +630,8 @@
             <div class="stat-value-row">
               <span class="stat-number" id="disp-volunteers">892</span>
               <span class="stat-unit">명</span>
+              <span class="stat-slash">/</span>
+              <span class="stat-goal-inline" id="disp-volunteer-goal">목표 200명</span>
             </div>
           </div>
         </div>
@@ -718,6 +735,17 @@
 
       <div class="form-row">
         <div class="form-group">
+          <label>홈스테이 목표 인원 (명)</label>
+          <input type="number" id="in-homestay-goal" value="2000">
+        </div>
+        <div class="form-group">
+          <label>봉사자 목표 인원 (명)</label>
+          <input type="number" id="in-volunteer-goal" value="200">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
           <label>봉사자 수 (명)</label>
           <input type="number" id="in-volunteers" value="892">
         </div>
@@ -766,7 +794,9 @@
     bgSrc: 'bg-seoul-youth.png',
     homestayPeople: 2480,
     homestayHouseholds: 1240,
+    homestayGoal: 2000,
     volunteers: 892,
+    volunteerGoal: 200,
     donation: 172500000,
     layoutType: 'grid',
     scrollSpeed: 45,
@@ -967,12 +997,16 @@
 
     const peopleStr = Number(state.homestayPeople).toLocaleString();
     const houseStr = Number(state.homestayHouseholds).toLocaleString();
+    const homestayGoalStr = Number(state.homestayGoal).toLocaleString();
     const volStr = Number(state.volunteers).toLocaleString();
+    const volGoalStr = Number(state.volunteerGoal).toLocaleString();
     const donStr = Number(state.donation).toLocaleString();
 
     document.getElementById('disp-homestay-people').textContent = peopleStr;
     document.getElementById('disp-homestay-households').textContent = houseStr;
+    document.getElementById('disp-homestay-goal').textContent = `목표 ${homestayGoalStr}명`;
     document.getElementById('disp-volunteers').textContent = volStr;
+    document.getElementById('disp-volunteer-goal').textContent = `목표 ${volGoalStr}명`;
     document.getElementById('disp-donation').textContent = donStr;
     document.getElementById('page2-summary').textContent = `총 ${houseStr}가구 (${peopleStr}명) 참여`;
 
@@ -1055,7 +1089,9 @@
     document.getElementById('logo-size-val').textContent = state.logoSize + 'px';
     document.getElementById('in-homestay-people').value = state.homestayPeople;
     document.getElementById('in-homestay-households').value = state.homestayHouseholds;
+    document.getElementById('in-homestay-goal').value = state.homestayGoal;
     document.getElementById('in-volunteers').value = state.volunteers;
+    document.getElementById('in-volunteer-goal').value = state.volunteerGoal;
     document.getElementById('in-donation').value = state.donation;
     document.getElementById('in-layout-type').value = state.layoutType;
     document.getElementById('in-scroll-speed').value = state.scrollSpeed;
@@ -1108,7 +1144,9 @@
     state.logoSize = Number(document.getElementById('in-logo-size').value);
     state.homestayPeople = Number(document.getElementById('in-homestay-people').value);
     state.homestayHouseholds = Number(document.getElementById('in-homestay-households').value);
+    state.homestayGoal = Number(document.getElementById('in-homestay-goal').value);
     state.volunteers = Number(document.getElementById('in-volunteers').value);
+    state.volunteerGoal = Number(document.getElementById('in-volunteer-goal').value);
     state.donation = Number(document.getElementById('in-donation').value);
     state.layoutType = document.getElementById('in-layout-type').value;
     state.scrollSpeed = Number(document.getElementById('in-scroll-speed').value) || 45;
