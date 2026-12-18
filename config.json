@@ -5,12 +5,12 @@
   "logoSrc": "logo.png",
   "logoSize": 575,
   "bgSrc": "bg-seoul-youth.png",
-  "homestayPeople": 191,
-  "homestayHouseholds": 56,
+  "homestayPeople": 228,
+  "homestayHouseholds": 67,
   "homestayGoal": 2000,
   "volunteers": 28,
   "volunteerGoal": 300,
-  "donation": 186196000,
+  "donation": 188056000,
   "layoutType": "grid2",
   "scrollSpeed": 100,
   "hostNames": [
@@ -69,6 +69,17 @@
     "안*량 마리아 가정",
     "최*현 도미니카 가정",
     "이*요 헬레나 가정",
-    "김*선 크리스티나"
+    "김*선 크리스티나 가정",
+    "김*주 엘리사벳 가정", //1215
+    "조*주 베로니카 가정",
+    "정*자 마리아 가정",
+    "박*혁 베르나르디노 가정",
+    "박*진 안젤라 가정",
+    "이*윤 스테파노 가정",
+    "박*희 시몬 가정",
+    "주*붕 사도요한 가정",
+    "이*희 그라시아 가정",
+    "전*숙 크리스티나 가정",
+    "박*숙 소화데레사 가정" //1218
     ]
 }
